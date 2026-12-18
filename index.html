@@ -5,32 +5,77 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
     <title>Movie Planet</title>
     <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=search"
+    />
+    <meta
+      name="description"
+      content="Movie Planet - اكتشف أحدث الأفلام والمسلسلات والأنمي"
+    />
+
+    <link rel="icon" type="image/png" href="img/logo.png" />
+    <meta property="og:title" content="Movie Planet" />
+    <meta
+      property="og:description"
+      content="Your Home For Movies, Series and Anime"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://YOUR-DOMAIN.com/share-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Movie Planet" />
+    <meta
+      name="twitter:description"
+      content="Your Home For Movies, Series and Anime"
+    />
+    <meta
+      name="twitter:image"
+      content="https://YOUR-DOMAIN.com/share-image.jpg"
+    />
   </head>
   <body>
     <!-- ده تاني مشروع اعمله و هيكون ع الافلام -->
     <section id="home">
       <center>
         <header>
+          <img src="img/logo.png" alt="Movie Planet" class="site-logo" />
           <hero class="slider">
             <ul class="slide">
+              <img src="img/Interstellar_2014.jpg" alt="Interstellar" />
               <h2>⭐ الاعلى تقييم</h2>
               <h1>Interstellar</h1>
               <p>فيلم خيال علمي مميز</p>
+              <a href="#movies">اكتشف الفيلم</a>
             </ul>
             <ul class="slide">
+              <img src="img/Breaking_Bad_2008.jpg" alt="Breaking Bad" />
               <h2>🔥 الاكثر شهرة</h2>
-              <h1>Breaking_Bad_2008</h1>
+              <h1>Breaking Bad</h1>
               <p>اعلى مسلسل تقييم</p>
+              <a href="#series">اكتشف المسلسل</a>
             </ul>
             <ul class="slide">
+              <img
+                src="img/Spider-Man_Brand_New_Day_2026.jpg"
+                alt="Spider Man Brand New Day"
+              />
               <h2>ترند الأن</h2>
               <h1>Spider Man Brand New Day</h1>
               <p>مغامرة و اكشن</p>
+              <a href="#marvel">اكتشف العمل</a>
             </ul>
             <ul class="slide">
+              <img src="img/One_Piece_1999.jpg" alt="One Piece" />
               <h2>انمي مميز</h2>
               <h1>One Piece</h1>
               <p>انمي قراصنة ومغامرات</p>
+              <a href="#anime">اكتشف الأنمي</a>
             </ul>
           </hero>
           <h1>Welcome to Movie Planet</h1>
@@ -45,9 +90,14 @@
             <a href="#anime">Anime</a>
             <a href="#cartoon">Cartoon</a>
           </nav>
-          <form action=""></form>
         </header>
       </center>
+      <form action="">
+        <div class="search">
+          <span class="search-icon material-symbols-outlined">search</span>
+          <input class="search-input" type="search" placeholder="search" />
+        </div>
+      </form>
     </section>
     <main>
       <section id="about">
@@ -850,7 +900,12 @@
             <span>⭐ 8.8</span>
           </li>
           <li>
-            <img src="img/" alt="The Truman Show" width="250" loading="lazy" />
+            <img
+              src="img/The_Truman_Show_1998.jpg"
+              alt="The Truman Show"
+              width="250"
+              loading="lazy"
+            />
             <h3>The Truman Show</h3>
             <p>
               يكتشف رجل تدريجيًا أن حياته اليومية قد تكون جزءًا من برنامج
@@ -2507,8 +2562,8 @@
             />
             <h3>Toy Story</h3>
             <p>
-              ينطلق باز يطير والألعاب في مهمة لإنقاذ وودي بعد أن سرقه جامع تحف
-              طمعًا في بيعه لمتحف ياباني
+              دمية راعي البقر وودي تشعر بالغيرة عندما يهدي الطفل آندي لعبة رائد
+              فضاء حديثة تُدعى باز يطير
             </p>
             <span>1995</span>
             <span>⭐ 8.3</span>
@@ -2548,7 +2603,6 @@
               src="img/Toy_Story_4_2019.jpg"
               alt="Toy Story 4"
               width="250"
-              loading="lazy"
               loading="lazy"
             />
             <h3>Toy Story 4</h3>
@@ -2594,7 +2648,7 @@
             <h3>Inside Out</h3>
             <p>
               داخل عقل طفلة انتقلت لمدينة جديدة، تتصارع مشاعرها الخمسة (الفرح،
-              الحزن، الغضب، الحوف، الاشمئزاز) لمساعدتها على التأقلم
+              الحزن، الغضب، الخوف، الاشمئزاز) لمساعدتها على التأقلم
             </p>
             <span>2015</span>
             <span>⭐ 8.1</span>
@@ -2844,5 +2898,51 @@
         </p>
       </footer>
     </center>
+    <script>
+      let search = document.querySelector(".search-input");
+      let movies = document.querySelectorAll(".movie-card li");
+
+      // منع الفورم من إعادة تحميل الصفحة
+      document
+        .querySelector("form")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+        });
+
+      search.addEventListener("input", function () {
+        let word = search.value.toLowerCase().trim();
+
+        // البحث في كل الأفلام
+        for (let i = 0; i < movies.length; i++) {
+          let movieName = movies[i].innerText.toLowerCase();
+
+          if (movieName.includes(word)) {
+            movies[i].style.display = "";
+          } else {
+            movies[i].style.display = "none";
+          }
+        }
+
+        // إخفاء القسم لو مفيهوش نتائج
+        let sections = document.querySelectorAll("main > section");
+
+        for (let i = 0; i < sections.length; i++) {
+          let sectionMovies = sections[i].querySelectorAll(".movie-card li");
+          let foundMovie = false;
+
+          for (let j = 0; j < sectionMovies.length; j++) {
+            if (sectionMovies[j].style.display !== "none") {
+              foundMovie = true;
+            }
+          }
+
+          if (sectionMovies.length > 0 && foundMovie == false) {
+            sections[i].style.display = "none";
+          } else {
+            sections[i].style.display = "";
+          }
+        }
+      });
+    </script>
   </body>
 </html>
